@@ -6,10 +6,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-ONELINK = "https://gabios.onelink.me/9hkm?pid=test&deep_link_value=https%3A%2F%2Fexample.com%2Ftest"
+ONELINK = "https://gabios.onelink.me/9hkm?af_xp=social&pid=test1&c=adsf&af_dp=gabgab%3A%2F%2F&deep_link_value=https%3A%2F%2Fwww.google.com%3Ftest%3D123&deep_link_sub1=test123&af_web_dp=https%3A%2F%2Fwww.google.com&af_force_deeplink=true"
+IOS_SHORT_ONELINK = "https://gabios.onelink.me/9hkm/997cce4e"
 ANDROID_ONELINK = "https://lapat123.onelink.me/YJr3?pid=test&deep_link_value=https%3A%2F%2Fexample.com%2Ftest"
 REDIRECTS = {
     "/esp2/redirect": ONELINK,
+    "/esp2/short/redirect": IOS_SHORT_ONELINK,
     "/esp2/android/redirect": ANDROID_ONELINK,
 }
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +54,9 @@ def main():
     with ThreadingHTTPServer((args.host, args.port), Handler) as server:
         print(f"ESP2 page: http://{args.host}:{server.server_port}/esp2/", flush=True)
         print(f"ESP2 HTTP 302: http://{args.host}:{server.server_port}/esp2/redirect", flush=True)
-        print(f"iOS Location: {ONELINK}", flush=True)
+        print(f"iOS long Location: {ONELINK}", flush=True)
+        print(f"iOS short HTTP 302: http://{args.host}:{server.server_port}/esp2/short/redirect", flush=True)
+        print(f"iOS short Location: {IOS_SHORT_ONELINK}", flush=True)
         print(f"Android HTTP 302: http://{args.host}:{server.server_port}/esp2/android/redirect", flush=True)
         print(f"Android Location: {ANDROID_ONELINK}", flush=True)
         try:

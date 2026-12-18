@@ -31,11 +31,18 @@
   </section>
   <section>
     <h2>iOS test app</h2>
-    <p><code>https://gabios.onelink.me/9hkm?pid=test&amp;deep_link_value=https%3A%2F%2Fexample.com%2Ftest</code></p>
+    <h3>Long OneLink</h3>
+    <p><code>https://gabios.onelink.me/9hkm?af_xp=social&amp;pid=test1&amp;c=adsf&amp;af_dp=gabgab%3A%2F%2F&amp;deep_link_value=https%3A%2F%2Fwww.google.com%3Ftest%3D123&amp;deep_link_sub1=test123&amp;af_web_dp=https%3A%2F%2Fwww.google.com&amp;af_force_deeplink=true</code></p>
     <a class="button secondary" href="gabgab://esp2/direct">iOS · Direct control</a>
     <a class="button" href="gabgab://esp2/wrapped">iOS · Hosted ESP</a>
     <a class="button secondary" href="gabgab://esp2/local">iOS · Local 302 (SDK isolation)</a>
-    <p><a href="https://gabios.onelink.me/9hkm?pid=test&amp;deep_link_value=https%3A%2F%2Fexample.com%2Ftest">Open original iOS OneLink</a></p>
+    <p><a href="https://gabios.onelink.me/9hkm?af_xp=social&amp;pid=test1&amp;c=adsf&amp;af_dp=gabgab%3A%2F%2F&amp;deep_link_value=https%3A%2F%2Fwww.google.com%3Ftest%3D123&amp;deep_link_sub1=test123&amp;af_web_dp=https%3A%2F%2Fwww.google.com&amp;af_force_deeplink=true">Open original iOS OneLink</a></p>
+    <h3>Short OneLink</h3>
+    <p><a href="https://gabios.onelink.me/9hkm/997cce4e">https://gabios.onelink.me/9hkm/997cce4e</a></p>
+    <a class="button secondary" href="gabgab://esp2/short/direct">iOS short · Direct control</a>
+    <a class="button" href="gabgab://esp2/short/wrapped">iOS short · Hosted ESP</a>
+    <a class="button secondary" href="gabgab://esp2/short/local">iOS short · Local 302 (SDK isolation)</a>
+    <p class="note">Choose Long OneLink or Short OneLink in the iOS test screen. The short-link ESP test first captures its own direct callback when no baseline is available.</p>
   </section>
   <section>
     <h2>Android test app</h2>
@@ -53,14 +60,15 @@
   </section>
   <section>
     <h2>Read the raw result</h2>
-    <p>Expected: <code>https://example.com/test</code><br>Extra encoding layer: <code>https%3A%2F%2Fexample.com%2Ftest</code></p>
+    <p>iOS long expected: <code>https://www.google.com?test=123</code><br>iOS long extra encoding layer: <code>https%3A%2F%2Fwww.google.com%3Ftest%3D123</code><br>iOS short: compare with its direct callback baseline.<br>Android expected: <code>https://example.com/test</code></p>
     <p>The report shows <strong>SDK input</strong> separately from the link that launched the test screen. A localhost or 127.0.0.1 input is only expected after selecting Local 302.</p>
   </section>
   <section>
     <h2>Optional standalone redirect server</h2>
-    <p>The companion Python server can serve both real redirects on a server you control. GitHub Pages cannot execute it.</p>
+    <p>The companion Python server can serve all three real redirects on a server you control. GitHub Pages cannot execute it.</p>
     <pre>python3 server.py
 curl -I http://127.0.0.1:8787/esp2/redirect
+curl -I http://127.0.0.1:8787/esp2/short/redirect
 curl -I http://127.0.0.1:8787/esp2/android/redirect</pre>
     <p class="note">Stop the in-app iOS simulator listener before binding the same Mac port, or use <code>--port 8788</code>.</p>
   </section>

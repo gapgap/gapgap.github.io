@@ -1,8 +1,10 @@
 ESP2: iOS and Android test setup
 
 OneLinks (raw values preserved):
-iOS:
-https://gabios.onelink.me/9hkm?pid=test&deep_link_value=https%3A%2F%2Fexample.com%2Ftest
+iOS long:
+https://gabios.onelink.me/9hkm?af_xp=social&pid=test1&c=adsf&af_dp=gabgab%3A%2F%2F&deep_link_value=https%3A%2F%2Fwww.google.com%3Ftest%3D123&deep_link_sub1=test123&af_web_dp=https%3A%2F%2Fwww.google.com&af_force_deeplink=true
+iOS short:
+https://gabios.onelink.me/9hkm/997cce4e
 Android:
 https://lapat123.onelink.me/YJr3?pid=test&deep_link_value=https%3A%2F%2Fexample.com%2Ftest
 
@@ -15,7 +17,8 @@ Three explicitly separate controls in each debug app:
 GitHub Pages limitation:
 GitHub Pages can publish the HTML launch page and association JSON files.
 It cannot run Python or return these custom HTTP 302 responses.
-The defaults https://gapgap.github.io/esp2/redirect (iOS) and
+The defaults https://gapgap.github.io/esp2/redirect (iOS long),
+https://gapgap.github.io/esp2/short/redirect (iOS short), and
 https://gapgap.github.io/esp2/android/redirect (Android) are not working hosted
 ESP endpoints on GitHub Pages. Expect INCONCLUSIVE until a real HTTPS ESP
 tracking URL is entered. There is no automatic fallback to localhost.
@@ -38,7 +41,12 @@ Association setup:
   browser App Link tap; explicit adb/component launches do not prove verification.
 
 In-app testing:
-- iOS: open basic_app.xcworkspace, build Debug, tap ESP.
+- iOS: open basic_app.xcworkspace, build Debug, tap ESP, choose Long OneLink or Short OneLink.
+  Long expected callback: https://www.google.com?test=123
+  Long leftover encoded callback: https%3A%2F%2Fwww.google.com%3Ftest%3D123
+  Short expected callback is captured from the short URL's own direct result.
+  If needed, a short ESP run automatically performs that direct baseline first.
+  Missing baseline or different stored parameters are not silently treated as the long-link value.
 - Android: open kotlin/basic_app in Android Studio, build Debug, tap ESP redirect test.
 - Run Direct OneLink first. Then choose Hosted ESP with a real tracking URL,
   or explicitly choose Local 302 for SDK isolation.
@@ -50,10 +58,14 @@ In-app testing:
 - Test UI, HTTP listeners, and loopback cleartext allowances are Debug only.
 
 Page launch controls:
-iOS:
+iOS long:
   gabgab://esp2/direct
   gabgab://esp2/wrapped  (hosted)
   gabgab://esp2/local
+iOS short:
+  gabgab://esp2/short/direct
+  gabgab://esp2/short/wrapped
+  gabgab://esp2/short/local
 Android:
   gabgab://esp2/android/direct
   gabgab://esp2/android/wrapped  (hosted)
@@ -69,7 +81,15 @@ Standalone server:
   cd /Users/gab.t/Documents/github/gapgap.github.io/esp2
   python3 server.py
   curl -I http://127.0.0.1:8787/esp2/redirect
+  curl -I http://127.0.0.1:8787/esp2/short/redirect
   curl -I http://127.0.0.1:8787/esp2/android/redirect
-The first route returns the iOS OneLink; the second returns the Android OneLink.
+The routes return the iOS long OneLink, iOS short OneLink, and Android OneLink respectively.
 No browser JavaScript/meta refresh is used to pretend an HTTP redirect ran.
 For public hosted ESP testing, the server needs HTTPS hosting outside GitHub Pages.
+
+iOS simulator link-case automation (app-side SDK tests only):
+  xcrun simctl launch --terminate-running-process booted com.lapat.mytest101 --esp2-direct
+  xcrun simctl launch --terminate-running-process booted com.lapat.mytest101 --esp2-local
+  xcrun simctl launch --terminate-running-process booted com.lapat.mytest101 --esp2-short --esp2-direct
+  xcrun simctl launch --terminate-running-process booted com.lapat.mytest101 --esp2-short --esp2-local
+Short Local 302 automatically captures its short direct baseline in the same process first.
